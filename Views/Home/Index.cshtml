@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-success">
+        <i class="bi bi-egg-fried me-2"></i>Bienvenue sur RecipeManager
+    </h1>
+    <p class="lead text-muted">Gérez vos recettes, suivez les valeurs caloriques et analysez votre cuisine.</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-4 text-success mb-3"><i class="bi bi-journal-richtext"></i></div>
+                <h5 class="card-title fw-bold">Recettes</h5>
+                <p class="card-text text-muted">Créez et gérez vos recettes avec catégorie, type de cuisine et nombre de personnes.</p>
+                <a asp-controller="Recipes" asp-action="Index" class="btn btn-success mt-2">
+                    <i class="bi bi-arrow-right me-1"></i>Voir les recettes
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-4 text-warning mb-3"><i class="bi bi-basket"></i></div>
+                <h5 class="card-title fw-bold">Ingrédients</h5>
+                <p class="card-text text-muted">Gérez la base d'ingrédients avec leurs valeurs caloriques par unité de mesure.</p>
+                <a asp-controller="Ingredients" asp-action="Index" class="btn btn-warning mt-2">
+                    <i class="bi bi-arrow-right me-1"></i>Voir les ingrédients
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-4 text-primary mb-3"><i class="bi bi-bar-chart-line"></i></div>
+                <h5 class="card-title fw-bold">Analytiques</h5>
+                <p class="card-text text-muted">Analysez la répartition des recettes par catégorie et type de cuisine.</p>
+                <a asp-controller="Analytics" asp-action="Index" class="btn btn-primary mt-2">
+                    <i class="bi bi-arrow-right me-1"></i>Voir les analytiques
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light border-0">
+            <div class="card-body p-4">
+                <h6 class="fw-bold text-muted mb-3">Démarrage rapide</h6>
+                <div class="row g-3">
+                    <div class="col-sm-6 col-md-3">
+                        <a asp-controller="Recipes" asp-action="Create" class="btn btn-outline-success w-100">
+                            <i class="bi bi-plus-circle me-1"></i>Nouvelle recette
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <a asp-controller="Ingredients" asp-action="Create" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-plus-circle me-1"></i>Nouvel ingrédient
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <a asp-controller="Recipes" asp-action="Index" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-search me-1"></i>Rechercher
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <a asp-controller="Analytics" asp-action="Index" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-graph-up me-1"></i>Statistiques
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

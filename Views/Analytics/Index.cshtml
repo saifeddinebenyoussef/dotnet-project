@@ -1,0 +1,300 @@
+@model RecipeManager.ViewModels.AnalyticsViewModel
+
+@{
+    ViewData["Title"] = "Analytiques";
+}
+
+<h2 class="fw-bold mb-4"><i class="bi bi-bar-chart-line text-primary me-2"></i>Tableau de bord analytique</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-md-3">
+        <div class="card shadow-sm border-0 text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-success">@Model.TotalRecipes</div>
+                <div class="text-muted">Recettes</div>
+                <i class="bi bi-journal-richtext text-success fs-3 mt-2"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="card shadow-sm border-0 text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-warning">@Model.TotalIngredients</div>
+                <div class="text-muted">Ingrédients</div>
+                <i class="bi bi-basket text-warning fs-3 mt-2"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="card shadow-sm border-0 text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-primary">@Model.ByCategory.Count(c => c.Count > 0)</div>
+                <div class="text-muted">Catégories actives</div>
+                <i class="bi bi-tags text-primary fs-3 mt-2"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="card shadow-sm border-0 text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-danger">@Model.ByCuisine.Count(c => c.Count > 0)</div>
+                <div class="text-muted">Types de cuisine</div>
+                <i class="bi bi-globe text-danger fs-3 mt-2"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold border-bottom">
+                <i class="bi bi-pie-chart text-success me-2"></i>Répartition par catégorie
+            </div>
+            <div class="card-body">
+                @if (Model.ByCategory.All(c => c.Count == 0))
+                {
+                    <p class="text-muted text-center py-4">Aucune recette enregistrée.</p>
+                }
+                else
+                {
+                    <canvas id="categoryChart" height="260"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold border-bottom">
+                <i class="bi bi-bar-chart text-primary me-2"></i>Analyse par type de cuisine
+            </div>
+            <div class="card-body">
+                @if (Model.ByCuisine.All(c => c.Count == 0))
+                {
+                    <p class="text-muted text-center py-4">Aucune recette enregistrée.</p>
+                }
+                else
+                {
+                    <canvas id="cuisineChart" height="260"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold border-bottom">
+                <i class="bi bi-table text-muted me-2"></i>Détail par catégorie
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Catégorie</th>
+                            <th class="text-center">Recettes</th>
+                            <th class="text-end">Moy. calories (total)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (RecipeManager.ViewModels.CategoryStat cat in Model.ByCategory)
+                        {
+                            <tr class="@(cat.Count == 0 ? "text-muted" : "")">
+                                <td>@cat.Label</td>
+                                <td class="text-center">
+                                    @if (cat.Count > 0)
+                                    {
+                                        <span class="badge bg-success rounded-pill">@cat.Count</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">0</span>
+                                    }
+                                </td>
+                                <td class="text-end fw-semibold @(cat.Count > 0 ? "text-success" : "text-muted")">
+                                    @(cat.Count > 0 ? cat.AvgCalories.ToString("N0") + " kcal" : "—")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold border-bottom">
+                <i class="bi bi-table text-muted me-2"></i>Détail par type de cuisine
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Cuisine</th>
+                            <th class="text-center">Recettes</th>
+                            <th class="text-end">Moy. kcal / pers.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cuis in Model.ByCuisine)
+                        {
+                            <tr class="@(cuis.Count == 0 ? "text-muted" : "")">
+                                <td>@cuis.Label</td>
+                                <td class="text-center">
+                                    @if (cuis.Count > 0)
+                                    {
+                                        <span class="badge bg-primary rounded-pill">@cuis.Count</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">0</span>
+                                    }
+                                </td>
+                                <td class="text-end fw-semibold @(cuis.Count > 0 ? "text-primary" : "text-muted")">
+                                    @(cuis.Count > 0 ? cuis.AvgCaloriesPerPerson.ToString("N0") + " kcal" : "—")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.TopCaloric.Any())
+{
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white fw-bold border-bottom">
+            <i class="bi bi-fire text-danger me-2"></i>Top 5 — Recettes les plus caloriques
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Recette</th>
+                        <th>Catégorie</th>
+                        <th>Cuisine</th>
+                        <th class="text-center">Personnes</th>
+                        <th class="text-end">Calories totales</th>
+                        <th class="text-end">Calories / pers.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{int rank = 1;}
+                    @foreach (var r in Model.TopCaloric)
+                    {
+                        <tr>
+                            <td>
+                                @if (rank == 1)
+                                {
+                                    <span class="badge bg-warning text-dark">#1</span>
+                                }
+                                else if (rank == 2)
+                                {
+                                    <span class="badge bg-secondary">#2</span>
+                                }
+                                else if (rank == 3)
+                                {
+                                    <span class="badge bg-danger bg-opacity-75">#3</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">#@rank</span>
+                                }
+                            </td>
+                            <td class="fw-bold">@r.Name</td>
+                            <td><span class="badge bg-success-subtle text-success">@r.CategoryLabel</span></td>
+                            <td class="text-muted">@r.CuisineLabel</td>
+                            <td class="text-center">@r.Servings</td>
+                            <td class="text-end fw-bold text-danger">@r.TotalCalories.ToString("N0") kcal</td>
+                            <td class="text-end text-muted">@r.CaloriesPerPerson.ToString("N0") kcal</td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+
+        const categoryData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.ByCategory.Where(c => c.Count > 0).Select(c => new { label = c.Label, count = c.Count, avg = Math.Round(c.AvgCalories) })
+        ));
+
+        const cuisineData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.ByCuisine.Where(c => c.Count > 0).Select(c => new { label = c.Label, count = c.Count, avg = Math.Round(c.AvgCaloriesPerPerson) })
+        ));
+
+        const palette = ['#198754','#ffc107','#0d6efd','#dc3545','#6f42c1','#0dcaf0','#fd7e14'];
+
+        if (categoryData.length > 0) {
+            new Chart(document.getElementById('categoryChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: categoryData.map(d => d.label),
+                    datasets: [{
+                        data: categoryData.map(d => d.count),
+                        backgroundColor: palette.slice(0, categoryData.length),
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { position: 'right' },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.raw} recette(s) — moy. ${categoryData[ctx.dataIndex].avg} kcal`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        if (cuisineData.length > 0) {
+            new Chart(document.getElementById('cuisineChart'), {
+                type: 'bar',
+                data: {
+                    labels: cuisineData.map(d => d.label),
+                    datasets: [
+                        {
+                            label: 'Nombre de recettes',
+                            data: cuisineData.map(d => d.count),
+                            backgroundColor: '#0d6efd88',
+                            borderColor: '#0d6efd',
+                            borderWidth: 1,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Moy. kcal/pers.',
+                            data: cuisineData.map(d => d.avg),
+                            type: 'line',
+                            borderColor: '#dc3545',
+                            backgroundColor: '#dc354533',
+                            pointBackgroundColor: '#dc3545',
+                            tension: 0.3,
+                            yAxisID: 'y2'
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'Recettes' }, ticks: { precision: 0 } },
+                        y2: { beginAtZero: true, position: 'right', title: { display: true, text: 'kcal/pers.' }, grid: { drawOnChartArea: false } }
+                    },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+    </script>
+}

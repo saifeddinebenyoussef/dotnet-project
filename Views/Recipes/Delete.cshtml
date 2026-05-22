@@ -1,0 +1,63 @@
+@model RecipeManager.Models.Recipe
+@using RecipeManager.Controllers
+
+@{
+    ViewData["Title"] = "Supprimer - " + Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Recettes</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></li>
+        <li class="breadcrumb-item active">Supprimer</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger border-2">
+            <div class="card-header bg-danger text-white fw-bold">
+                <i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression
+            </div>
+            <div class="card-body p-4">
+                <p class="mb-3">Êtes-vous sûr de vouloir supprimer cette recette ?</p>
+
+                <dl class="row mb-3">
+                    <dt class="col-sm-5">Nom</dt>
+                    <dd class="col-sm-7 fw-bold">@Model.Name</dd>
+
+                    <dt class="col-sm-5">Catégorie</dt>
+                    <dd class="col-sm-7">@RecipesController.GetCategoryLabel(Model.Category)</dd>
+
+                    <dt class="col-sm-5">Cuisine</dt>
+                    <dd class="col-sm-7">@RecipesController.GetCuisineLabel(Model.CuisineType)</dd>
+
+                    <dt class="col-sm-5">Personnes</dt>
+                    <dd class="col-sm-7">@Model.Servings</dd>
+
+                    <dt class="col-sm-5">Calories totales</dt>
+                    <dd class="col-sm-7 text-success fw-bold">@Model.TotalCalories.ToString("N0") kcal</dd>
+
+                    <dt class="col-sm-5">Ingrédients</dt>
+                    <dd class="col-sm-7">@Model.RecipeIngredients.Count</dd>
+                </dl>
+
+                <div class="alert alert-warning small">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Cette action est irréversible. Tous les ingrédients associés seront également supprimés.
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2 justify-content-end">
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle me-1"></i>Annuler
+                </a>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Supprimer définitivement
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

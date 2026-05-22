@@ -1,0 +1,111 @@
+@model RecipeManager.Models.Recipe
+@using RecipeManager.Controllers
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Recettes</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <h2 class="fw-bold mb-0">@Model.Name</h2>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-success fs-6 px-3">@RecipesController.GetCategoryLabel(Model.Category)</span>
+                        <span class="badge bg-secondary fs-6 px-3">@RecipesController.GetCuisineLabel(Model.CuisineType)</span>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <p class="text-muted mb-4">@Model.Description</p>
+                }
+
+                <div class="d-flex align-items-center gap-2 mb-4 text-muted">
+                    <i class="bi bi-people fs-5"></i>
+                    <span>Pour <strong>@Model.Servings</strong> personne(s)</span>
+                </div>
+
+                <h5 class="fw-bold mb-3"><i class="bi bi-list-ul text-success me-2"></i>Ingrédients</h5>
+                @if (!Model.RecipeIngredients.Any())
+                {
+                    <p class="text-muted fst-italic">Aucun ingrédient ajouté.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Ingrédient</th>
+                                    <th>Unité</th>
+                                    <th class="text-end">Quantité</th>
+                                    <th class="text-end">Calories/unité</th>
+                                    <th class="text-end">Calories totales</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ri in Model.RecipeIngredients)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold">@ri.Ingredient.Name</td>
+                                        <td class="text-muted">@ri.Ingredient.Unit</td>
+                                        <td class="text-end">@ri.Quantity</td>
+                                        <td class="text-end text-muted">@ri.Ingredient.CaloriesPerUnit kcal</td>
+                                        <td class="text-end fw-bold text-success">@((ri.Ingredient.CaloriesPerUnit * ri.Quantity).ToString("N0")) kcal</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 mb-3 border-start border-success border-4">
+            <div class="card-body p-4">
+                <h6 class="fw-bold text-muted mb-3"><i class="bi bi-fire me-1"></i>Valeurs caloriques</h6>
+                <div class="mb-3">
+                    <div class="text-muted small">Calories totales</div>
+                    <div class="display-6 fw-bold text-success">@Model.TotalCalories.ToString("N0")</div>
+                    <div class="text-muted small">kcal</div>
+                </div>
+                <hr />
+                <div>
+                    <div class="text-muted small">Calories par personne</div>
+                    <div class="fs-3 fw-bold text-primary">@Model.CaloriesPerPerson.ToString("N0")</div>
+                    <div class="text-muted small">kcal / personne</div>
+                </div>
+                @if (Model.RecipeIngredients.Any())
+                {
+                    <hr />
+                    <div class="small text-muted">
+                        <i class="bi bi-info-circle me-1"></i>Basé sur @Model.RecipeIngredients.Count ingrédient(s)
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-1"></i>Modifier
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                <i class="bi bi-trash me-1"></i>Supprimer
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Retour
+            </a>
+        </div>
+    </div>
+</div>

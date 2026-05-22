@@ -1,0 +1,78 @@
+@model RecipeManager.Models.Ingredient
+
+@{
+    ViewData["Title"] = "Nouvel ingrédient";
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Ingrédients</a></li>
+        <li class="breadcrumb-item active">Nouvel ingrédient</li>
+    </ol>
+</nav>
+
+<h2 class="fw-bold mb-4"><i class="bi bi-plus-circle text-warning me-2"></i>Nouvel ingrédient</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Ex: Farine, Sucre, Huile…" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Unit" class="form-label fw-semibold"></label>
+                        <input asp-for="Unit" class="form-control" placeholder="Ex: 100g, pièce, 100ml, gousse…" />
+                        <span asp-validation-for="Unit" class="text-danger small"></span>
+                        <div class="form-text">L'unité de mesure pour laquelle les calories sont comptées.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="CaloriesPerUnit" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <input asp-for="CaloriesPerUnit" class="form-control" type="number" min="0" step="0.1" placeholder="Ex: 364" />
+                            <span class="input-group-text">kcal</span>
+                        </div>
+                        <span asp-validation-for="CaloriesPerUnit" class="text-danger small"></span>
+                        <div class="form-text">Nombre de calories pour 1 unité de mesure.</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning px-4">
+                            <i class="bi bi-check-circle me-1"></i>Ajouter
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mt-4 mt-md-0">
+        <div class="card border-0 bg-light">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3"><i class="bi bi-lightbulb text-warning me-2"></i>Exemples</h6>
+                <table class="table table-sm table-borderless">
+                    <thead><tr><th>Ingrédient</th><th>Unité</th><th>Calories</th></tr></thead>
+                    <tbody class="small text-muted">
+                        <tr><td>Farine</td><td>100g</td><td>364 kcal</td></tr>
+                        <tr><td>Sucre</td><td>100g</td><td>387 kcal</td></tr>
+                        <tr><td>Huile d'olive</td><td>100ml</td><td>884 kcal</td></tr>
+                        <tr><td>Œuf</td><td>pièce</td><td>78 kcal</td></tr>
+                        <tr><td>Tomate</td><td>pièce</td><td>18 kcal</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

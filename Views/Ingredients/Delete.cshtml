@@ -1,0 +1,63 @@
+@model RecipeManager.Models.Ingredient
+
+@{
+    ViewData["Title"] = "Supprimer - " + Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Ingrédients</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger border-2">
+            <div class="card-header bg-danger text-white fw-bold">
+                <i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression
+            </div>
+            <div class="card-body p-4">
+                <p class="mb-3">Êtes-vous sûr de vouloir supprimer cet ingrédient ?</p>
+
+                <dl class="row mb-3">
+                    <dt class="col-sm-5">Nom</dt>
+                    <dd class="col-sm-7 fw-bold">@Model.Name</dd>
+                    <dt class="col-sm-5">Unité</dt>
+                    <dd class="col-sm-7">@Model.Unit</dd>
+                    <dt class="col-sm-5">Calories / unité</dt>
+                    <dd class="col-sm-7 text-success fw-bold">@Model.CaloriesPerUnit.ToString("N0") kcal</dd>
+                    <dt class="col-sm-5">Utilisé dans</dt>
+                    <dd class="col-sm-7">@Model.RecipeIngredients.Count recette(s)</dd>
+                </dl>
+
+                @if (Model.RecipeIngredients.Count > 0)
+                {
+                    <div class="alert alert-warning small">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        Cet ingrédient est utilisé dans @Model.RecipeIngredients.Count recette(s).
+                        La suppression retirera cet ingrédient de ces recettes.
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info small">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Cet ingrédient n'est utilisé dans aucune recette.
+                    </div>
+                }
+            </div>
+            <div class="card-footer bg-white d-flex gap-2 justify-content-end">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle me-1"></i>Annuler
+                </a>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Supprimer définitivement
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
